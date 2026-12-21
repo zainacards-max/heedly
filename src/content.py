@@ -94,3 +94,115 @@ GUIDES["prop-65-warning-online-store"] = ("en",
  "How California Proposition 65 warnings work for products sold online: the 2025 safe harbor wording, short-form changes, where to place the warning, and how to show it with Heedly.",
  "Prop 65 warnings for online stores: what to show and where", "← All guides",
  """<p>If you sell products that can reach customers in California, Proposition 65 may require a warning before the purchase when a product can expose people to a chemical on the state's list. Amendments to the safe harbor warning regulations took effect on January 1, 2025, with a transition period until January 1, 2028. This guide explains the practical parts for an online store. It is general information, not legal advice.</p> <h2>Does your product need a warning?</h2> <p>That question belongs to your product data, not to your store software. Ask your manufacturer or supplier whether the product can cause an exposure to a listed chemical, and whether they already provide a Proposition 65 warning on the label. Businesses with fewer than 10 employees are generally exempt from the warning requirement, but retailers often receive warning instructions from manufacturers. When in doubt, ask a Prop 65 specialist.</p> <h2>What the warning says (long form)</h2> <p>The safe harbor long-form warning names at least one listed chemical. For a cancer warning it reads like this:</p> <blockquote><p>WARNING: This product can expose you to chemicals including [chemical], which is known to the State of California to cause cancer. For more information go to www.P65Warnings.ca.gov.</p></blockquote> <p>For reproductive harm, the end becomes "known to the State of California to cause birth defects or other reproductive harm." When one chemical is listed for both, the text says "to cause cancer and birth defects or other reproductive harm." The signal word can be WARNING, CA WARNING or CALIFORNIA WARNING. The safe harbor content also includes the official warning symbol, a black exclamation point in a yellow triangle.</p> <h2>What changed in the short form</h2> <p>The short-form warning, originally designed for small labels, must now name at least one chemical, for example: "WARNING: Cancer risk from exposure to [chemical]. See www.P65Warnings.ca.gov." Products manufactured and labeled before January 1, 2028 may keep the older short-form content. Check the regulation text for which products may use the short form at all.</p> <h2>Where the warning goes on a website</h2> <p>For internet purchases, the safe harbor methods are:</p> <ol> <li>The warning on the product display page.</li> <li>A clearly marked hyperlink on the product display page, using the word WARNING, CA WARNING or CALIFORNIA WARNING, that leads to the warning.</li> <li>A warning otherwise prominently displayed to the buyer before they complete the purchase. A warning that buyers must search for in the general content of the site is not prominent.</li> </ol> <p>A warning hidden in a footer, a policy page or a single sitewide banner usually does not meet these methods. Show it on the products concerned.</p> <h2>Showing Prop 65 warnings with Heedly</h2> <ol> <li>Draft the text with the <a href="/pages/prop-65-warning-generator">free Prop 65 warning generator</a>, using chemical names confirmed by your supplier.</li> <li>In <a href="APP_URL">Heedly: Product Warnings</a>, create an alert with that text and target only the products concerned, by product, collection, tag or vendor. A "prop65" tag on your products is an easy way to keep the list current.</li> <li>Enable the Heedly product block on your product template so the warning appears on the product display page, and the cart block if you also want it in the cart.</li> <li>With Pro, you can require customers to tick a confirmation before checkout and limit the notice to visitors from the United States. Heedly targets by country, not by state.</li> </ol> <p>Heedly shows a generic warning icon, not the official Prop 65 symbol. If your counsel requires the symbol next to the text, check how your product page displays it before relying on Heedly alone.</p> <h2>Checklist before going live</h2> <ul> <li>Chemical names come from your supplier or test results, not from guesswork.</li> <li>The warning appears on every affected product page, on desktop and mobile.</li> <li>Unaffected products do not show it.</li> <li>You keep a record of the wording and when it was published.</li> </ul> <p>Official sources: the <a href="https://www.p65warnings.ca.gov/">Proposition 65 warnings website</a> and the <a href="https://oehha.ca.gov/proposition-65/crnr/proposition-65-clear-and-reasonable-warnings-safe-harbor-methods-and-content">OEHHA rulemaking page</a>.</p>""")
+
+# --- US-intent guides (added 2026-12-21) ---------------------------------------
+GUIDES["final-sale-notice-online-store"] = (
+    "en",
+    "Final sale and no-returns notices for online stores (US guide) – Heedly",
+    "How to show a final sale or no-returns notice before purchase in a US online store: California's posting rule, Shopify final sale items, wording examples and a checklist.",
+    "Final sale and no-returns notices: how to show them before the purchase",
+    "← All guides",
+    """<p>Clearance items, custom orders, perishables and personal care products are often sold as final sale. The rule that keeps those sales clean is simple: the customer should see the policy before buying, next to the product, not only in a footer link. This guide covers the US side. It is general information, not legal advice.</p>
+<h2>Why placement matters in the US</h2>
+<p>There is no single federal rule that forces a store to accept returns, but several states regulate how a limited policy is disclosed. California is the usual reference. Under Civil Code section 1723, a retail seller whose policy is less generous than a full refund, credit or exchange within seven days of purchase with proof of purchase must display that policy conspicuously. If a seller fails to do so, the customer can return the goods with proof of purchase for a full refund within 30 days. The California Department of Consumer Affairs publishes a short legal guide on this rule, including the goods it does not cover.</p>
+<p>California's Business and Professions Code section 17538 also requires online sellers to disclose their refund policy before the purchase. Other states have their own rules, so check the states you ship to most.</p>
+<p>A final sale label never removes rights for defective goods. Implied warranties still apply in many states even when an item cannot be returned for a change of mind.</p>
+<h2>Mark the items in Shopify first</h2>
+<p>Shopify return rules let you mark products or collections as final sale (Settings &gt; Policies &gt; Return rules). Customers then cannot request a self-serve return for those items. That controls the return process after the sale. It does not tell the shopper anything on the product page, which is where the decision is made.</p>
+<h2>Show the notice where the customer decides</h2>
+<ul>
+<li><strong>Product page:</strong> next to the price or the Add to cart button, not inside a collapsed tab.</li>
+<li><strong>Cart:</strong> repeated on the line item, because shoppers often add items from collection pages or quick view.</li>
+<li><strong>Policy page:</strong> your written refund policy should list the same categories with the same words.</li>
+</ul>
+<h2>Wording examples</h2>
+<blockquote><p>Final sale: this item can't be returned or exchanged. Damaged or defective? Contact us within 7 days of delivery.</p></blockquote>
+<blockquote><p>Made to order: production starts after payment, so this item can't be canceled or returned once ordered.</p></blockquote>
+<blockquote><p>Clearance: all sales are final. Check the size chart before ordering.</p></blockquote>
+<p>Keep it short, say what the customer can still do, and use the same wording everywhere. Our <a href="/pages/product-warning-generator">free product warning generator</a> drafts these notices in four languages.</p>
+<h2>When to ask for an explicit confirmation</h2>
+<p>A visible notice is enough for most clearance items. For expensive custom work, a required checkbox gives you a clearer record that the customer saw the condition. Heedly shows the notice on the product page and in the cart on the products you choose, and on the Pro plan it can require the customer to confirm it before checkout. The confirmation is saved with the order. See <a href="/blogs/shopify-guides/require-customer-acknowledgement-shopify">how required acknowledgement works</a>.</p>
+<h2>Checklist</h2>
+<ul>
+<li>Final sale items marked in Shopify return rules.</li>
+<li>Notice visible on the product page without clicking.</li>
+<li>Notice repeated in the cart.</li>
+<li>Refund policy page uses the same categories and words.</li>
+<li>Defective item process stated.</li>
+<li>Test with a real product before launch, including Buy it now.</li>
+</ul>
+<p><a class="sv-btn" href="APP_URL">Add a final sale notice with Heedly</a></p>
+<p><small>Sources: California Department of Consumer Affairs, Legal Guide S-6 (Display of Return Policy by Retail Sellers); California Civil Code § 1723; Shopify Help Center, return and cancellation rules.</small></p>""",
+)
+
+GUIDES["pre-order-shipping-notice"] = (
+    "en",
+    "Pre-order and ship-date notices: the FTC 30-day rule for online stores – Heedly",
+    "What the FTC Mail, Internet or Telephone Order Merchandise Rule means for pre-orders and long lead times, and how to state a ship date on the product page.",
+    "Pre-orders and long lead times: how to state a ship date customers can rely on",
+    "← All guides",
+    """<p>Pre-orders, backorders and made-to-order products all raise the same question: when will it ship? In the US, the answer you give on the product page is not just marketing copy. This guide explains the federal rule and how to show a clear ship date. It is general information, not legal advice.</p>
+<h2>The FTC rule in brief</h2>
+<p>The FTC's Mail, Internet, or Telephone Order Merchandise Rule (16 CFR Part 435) applies to orders placed online. When you state a shipping time, you need a reasonable basis to believe you can meet it. If you state no time, you need a reasonable basis to believe you can ship within 30 days, which is why it is often called the 30-day rule.</p>
+<p>If you then learn you cannot ship on time, you must tell the customer before the promised date, give a revised date when you have one, and offer the choice to accept the delay or cancel for a prompt refund. If you can neither ship nor send that notice in time, the order must be canceled and refunded. The FTC business guide gives sample wording for these delay notices.</p>
+<h2>What this means for a pre-order page</h2>
+<ul>
+<li><strong>State the ship window clearly.</strong> "Ships in March 2027" or "Ships 3 to 4 weeks after your order" is better than "coming soon", because without a stated time the 30-day default applies.</li>
+<li><strong>Use a date you can defend.</strong> Base it on your supplier's confirmed date plus a margin.</li>
+<li><strong>Show it next to the button, not only in the description.</strong> Customers buying several items may not read the full text.</li>
+<li><strong>Repeat it in the cart.</strong> A mixed cart with in-stock and pre-order items is the usual source of complaints.</li>
+<li><strong>Plan the delay notice now.</strong> Write the email that offers "accept the new date or cancel for a full refund" before you need it.</li>
+</ul>
+<h2>Wording examples</h2>
+<blockquote><p>Pre-order: ships by March 15, 2027. Items in the same order ship together unless you choose split shipping.</p></blockquote>
+<blockquote><p>Made to order: ships 3 to 4 weeks after payment. We'll email you if anything changes, and you can cancel for a full refund.</p></blockquote>
+<h2>Asking the customer to confirm the date</h2>
+<p>For long lead times, a required confirmation reduces "where is my order" tickets and disputes. Heedly can show the ship-date notice on the product page and in the cart, and on the Pro plan require the customer to tick a confirmation before checkout. The confirmation is saved with the order. You can target the notice to pre-order products only, and to US visitors only if you sell internationally.</p>
+<p>A confirmation does not replace the FTC obligations above: if the date slips, you still owe the customer a delay notice and the option to cancel.</p>
+<h2>Checklist</h2>
+<ul>
+<li>Ship date or window stated on every pre-order product.</li>
+<li>Date based on a confirmed supplier schedule.</li>
+<li>Notice repeated in the cart for mixed orders.</li>
+<li>Delay notice email drafted with the cancel and refund option.</li>
+<li>Refunds for canceled orders processed promptly.</li>
+</ul>
+<p><a class="sv-btn" href="APP_URL">Show a pre-order notice with Heedly</a></p>
+<p><small>Sources: FTC, Business Guide to the Mail, Internet, or Telephone Order Merchandise Rule; 16 CFR Part 435.</small></p>""",
+)
+
+GUIDES["terms-checkbox-before-checkout"] = (
+    "en",
+    "\"I agree\" checkboxes before checkout: when they help and how to add one – Heedly",
+    "Why US courts favor clickwrap agreements, what makes an online agreement checkbox effective, and how to require one for specific products before checkout.",
+    "\"I agree\" checkboxes before checkout: when they help and how to add one",
+    "← All guides",
+    """<p>Many stores ask customers to tick "I agree" before buying custom work, rentals, age-sensitive items or products with special conditions. Done well, it gives you a clear record that the customer accepted the condition. Done badly, it adds friction and proves little. This guide explains the difference. It is general information, not legal advice.</p>
+<h2>Why US courts care about the checkbox</h2>
+<p>Courts generally enforce "clickwrap" agreements, where the customer must take an explicit action such as ticking a box that says "I agree". They are more reluctant with "browsewrap", where terms sit behind a link the customer never has to open.</p>
+<p>In Berman v. Freedom Financial Network (9th Cir. 2022), the court restated a two-part test when the customer has no actual knowledge of the terms. First, the notice must be reasonably conspicuous. Second, the customer must take an action that unambiguously shows assent, and the customer must be told that the action means agreement. A button that only says "Continue" next to small grey text failed that test.</p>
+<h2>What makes a checkbox effective</h2>
+<ul>
+<li><strong>Visible:</strong> next to the Add to cart or Checkout button, in readable size and contrast.</li>
+<li><strong>Specific:</strong> it names the condition ("I understand this personalized item can't be returned"), not only "I agree to the terms".</li>
+<li><strong>Unticked by default:</strong> the customer has to act.</li>
+<li><strong>Required:</strong> the purchase cannot continue without it.</li>
+<li><strong>Recorded:</strong> you can show later that this order was confirmed.</li>
+</ul>
+<h2>The Shopify checkout limitation</h2>
+<p>On Shopify, custom checkout UI extensions for the information, shipping and payment steps are available only on Shopify Plus. Most stores therefore cannot add their own checkbox inside the checkout pages. The practical alternative is to ask before checkout, on the product page and in the cart, and then check at checkout that the confirmation was given.</p>
+<h2>How Heedly handles it</h2>
+<p>Heedly shows your notice on the product page and in the cart, on the products and collections you choose. On the Pro plan, the notice can require a confirmation: the customer ticks the box before Add to cart or checkout, the confirmation is saved with the cart and the order, and checkout validation blocks an order that reaches checkout without it, including through Buy it now. You can also limit the notice to visitors from specific countries.</p>
+<p>Use it for product-specific conditions. Your general terms of service still belong on your policy pages.</p>
+<h2>Wording examples</h2>
+<blockquote><p>I understand this personalized item is made for me and can't be returned or exchanged.</p></blockquote>
+<blockquote><p>I confirm I have checked the compatibility list for my device model.</p></blockquote>
+<blockquote><p>I understand this item ships in 3 to 4 weeks.</p></blockquote>
+<p><a class="sv-btn" href="APP_URL">Require a confirmation with Heedly</a></p>
+<p><small>Sources: Berman v. Freedom Financial Network, LLC, 30 F.4th 849 (9th Cir. 2022); Shopify developer documentation, checkout UI extensions.</small></p>""",
+)
+
+_NEW_CARDS = """ <a class="sv-feature" href="/blogs/shopify-guides/final-sale-notice-online-store" lang="en"><h2>Final sale and no-returns notices for US stores</h2><p>California's posting rule, Shopify final sale items and wording examples.</p><span>Read guide →</span></a> <a class="sv-feature" href="/blogs/shopify-guides/pre-order-shipping-notice" lang="en"><h2>Pre-orders and the FTC 30-day rule</h2><p>How to state a ship date customers can rely on, and what to do when it slips.</p><span>Read guide →</span></a> <a class="sv-feature" href="/blogs/shopify-guides/terms-checkbox-before-checkout" lang="en"><h2>"I agree" checkboxes before checkout</h2><p>What makes a confirmation checkbox effective and how to add one on Shopify.</p><span>Read guide →</span></a>"""
+_anchor = '<a class="sv-feature" href="/blogs/shopify-guides/prop-65-warning-online-store"'
+_end = GUIDES_INDEX.index("</a>", GUIDES_INDEX.index(_anchor)) + len("</a>")
+GUIDES_INDEX = GUIDES_INDEX[:_end] + _NEW_CARDS + GUIDES_INDEX[_end:]
