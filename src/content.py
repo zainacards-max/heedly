@@ -131,6 +131,8 @@ GUIDES["final-sale-notice-online-store"] = (
 <li>Defective item process stated.</li>
 <li>Test with a real product before launch, including Buy it now.</li>
 </ul>
+<h2>Video walkthrough</h2>
+<p>See the whole setup in 90 seconds: <a href="https://youtu.be/xGJmBxxGzAI">watch the tutorial on YouTube</a>.</p>
 <p><a class="sv-btn" href="APP_URL">Add a final sale notice with Heedly</a></p>
 <p><small>Sources: California Department of Consumer Affairs, Legal Guide S-6 (Display of Return Policy by Retail Sellers); California Civil Code § 1723; Shopify Help Center, return and cancellation rules.</small></p>""",
 )
