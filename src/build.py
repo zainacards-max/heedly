@@ -62,7 +62,7 @@ def nav(page):
 
 def footer(page):
     r = lambda p: rel(page, p)
-    return f"""<footer class="sv-region sv-footer"> <div class="sv-wrap"><div><a class="sv-brand" href="{r('')}"><span class="sv-brand-mark" aria-hidden="true">H</span>Heedly</a><p>Shopify merchant tools. Heedly: Product Warnings is developed by zaris.</p></div> <div class="sv-footer-links"><a href="{r('product-warning-generator/')}">Free warning generator</a><a href="{r('guides/')}">Merchant guides</a><a href="{r('contact/')}">Contact</a><a href="{APP_URL}">Shopify App Store ↗</a><a href="{PRIVACY_URL}">Privacy policy</a></div> </div> </footer>"""
+    return f"""<footer class="sv-region sv-footer"> <div class="sv-wrap"><div><a class="sv-brand" href="{r('')}"><span class="sv-brand-mark" aria-hidden="true">H</span>Heedly</a><p>Shopify merchant tools. Heedly: Product Warnings is developed by zaris.</p></div> <div class="sv-footer-links"><a href="{r('product-warning-generator/')}">Free warning generator</a><a href="{r('guides/')}">Merchant guides</a><a href="{r('contact/')}">Contact</a><a href="{APP_URL}">Shopify App Store ↗</a><a href="{PRIVACY_URL}">Privacy policy</a><a href="#" data-consent-reopen>Cookie settings</a></div> </div> </footer>"""
 
 
 def page_html(page, lang, title, description, main, scripts=(), alternates=None):
@@ -73,7 +73,7 @@ def page_html(page, lang, title, description, main, scripts=(), alternates=None)
         for code, path in alternates.items():
             alt += f'\n<link rel="alternate" hreflang="{code}" href="{SITE_URL + path}">'
         alt += f'\n<link rel="alternate" hreflang="x-default" href="{SITE_URL + alternates["en"]}">'
-    js = "".join(f'\n<script src="{r("assets/" + s)}" defer></script>' for s in scripts)
+    js = "".join(f'\n<script src="{r("assets/" + s)}" defer></script>' for s in ("consent.js",) + tuple(scripts))
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
