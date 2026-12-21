@@ -148,6 +148,9 @@ def main():
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % SITE_URL)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    # Google Search Console ownership file. Keep it, or verification is lost.
+    with open(os.path.join(OUT, "googled7cea4303e3d9c39.html"), "w", encoding="utf-8") as f:
+        f.write("google-site-verification: googled7cea4303e3d9c39.html")
     print("built", len(PAGES), "pages")
 
 
