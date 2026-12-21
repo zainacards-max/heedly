@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from content import (HOME, HOME_META, GENERATOR, GEN_META, CONTACT, CONTACT_META,
-                     GUIDES_INDEX, GUIDES_META, GUIDES, HREFLANG_GROUP)
+                     GUIDES_INDEX, GUIDES_META, GUIDES, HREFLANG_GROUP, P65_META, P65_TOOL)
 
 SITE_URL = "https://zainacards-max.github.io/heedly/"
 APP_URL = "https://apps.shopify.com/heedly-product-warnings"
@@ -46,6 +46,8 @@ def rewrite_links(body, page):
             return rel(page, "guides/")
         if old == "/pages/product-warning-generator":
             return rel(page, "product-warning-generator/")
+        if old == "/pages/prop-65-warning-generator":
+            return rel(page, "prop-65-warning-generator/")
         if old == "/pages/contact":
             return rel(page, "contact/")
         return old
@@ -123,6 +125,8 @@ def main():
     write("", page_html("", "en", HOME_META["title"], HOME_META["description"], HOME, ["demo.js"]))
     write("product-warning-generator/", page_html("product-warning-generator/", "en", GEN_META["title"],
           GEN_META["description"], GENERATOR, ["generator.js"]))
+    write("prop-65-warning-generator/", page_html("prop-65-warning-generator/", "en", P65_META["title"],
+          P65_META["description"], P65_TOOL, ["prop65.js"]))
     write("contact/", page_html("contact/", "en", CONTACT_META["title"], CONTACT_META["description"], CONTACT))
     write("guides/", page_html("guides/", "en", GUIDES_META["title"], GUIDES_META["description"], GUIDES_INDEX))
 
