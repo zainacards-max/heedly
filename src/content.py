@@ -524,3 +524,50 @@ GUIDE_DATES["produit-personnalise-droit-retractation"] = "2026-12-24"
 HREFLANG_GROUPS = [HREFLANG_GROUP, {"en": "custom-products-eu-withdrawal-notice", "fr": "produit-personnalise-droit-retractation"}]
 _cards_eu = """<a class="sv-feature" href="/blogs/shopify-guides/custom-products-eu-withdrawal-notice" lang="en"><h2>Custom products and the EU right of withdrawal</h2><p>What counts as personalised, and what to tell customers before they order.</p><span>Read guide \u2192</span></a> <a class="sv-feature" href="/blogs/shopify-guides/produit-personnalise-droit-retractation" lang="fr"><h2>Produit personnalis\u00e9 et droit de r\u00e9tractation</h2><p>Les cas concern\u00e9s, et ce qu'il faut dire au client avant la commande.</p><span>Lire le guide \u2192</span></a> """
 GUIDES_INDEX = GUIDES_INDEX.replace(_a, _cards_eu + _a, 1)
+
+# --- 2026-12-24: consent record (extension version 11, Pro).
+# Say what it is: a record kept with the order. Never a proof or a legal guarantee.
+HOME = _fix(HOME, "<p>Pro can require customers to confirm a notice before completing checkout.</p>",
+            "<p>Pro can require customers to confirm a notice before completing checkout. The text they accepted and the time are saved with the order.</p>")
+HOME = _fix(HOME, "<li>Confirmation in the cart page and cart drawer</li>",
+            "<li>Confirmation in the cart page and cart drawer</li><li>Accepted text and time saved with the order</li>")
+HOME = _fix(HOME, '<tr><th scope="row">Visitor country targeting</th>',
+            '<tr><th scope="row">Accepted text and time saved with the order</th><td><span class="sv-no">No</span></td><td>Yes</td></tr><tr><th scope="row">Visitor country targeting</th>')
+_q_record = "Can I see later what a customer accepted?"
+_a_record = ("Yes, on Pro. The order page in your Shopify admin shows the notice text the customer accepted and the time, in UTC. "
+             "Look under Additional details, or under the product for Buy it now. It is a record kept with the order, not a legal guarantee.")
+HOME = _fix(HOME, "<details><summary>Does Heedly guarantee legal compliance?</summary>",
+            "<details><summary>%s</summary><p>%s</p></details><details><summary>Does Heedly guarantee legal compliance?</summary>" % (_q_record, _a_record))
+HOME_FAQ.insert(2, (_q_record, _a_record))
+PARTNERS = _fix(PARTNERS, "including Buy it now. It does not depend on Shopify Plus checkout extensions.</p>",
+                "including Buy it now. It does not depend on Shopify Plus checkout extensions. The accepted text and time are saved with the order.</p>")
+
+_RECORD_FIXES = {
+    "require-customer-acknowledgement-shopify": [(
+        "Verify the resulting test order in Shopify admin for the positive case.",
+        "Verify the resulting test order in Shopify admin for the positive case: it should show the text you accepted and the time, under Additional details or under the product for Buy it now.")],
+    "terms-checkbox-before-checkout": [(
+        "<p>Use it for product-specific conditions. Your general terms of service",
+        "<p>The order then keeps the exact text the customer accepted, in their language, and the time. You see it on the order page in your Shopify admin, under Additional details, or under the product for Buy it now. "
+        "If you change the notice later, past orders keep the text shown at the time. It contains no IP address or device details, and it shows that the box was ticked, not that the text was read.</p>\n"
+        "<p>Use it for product-specific conditions. Your general terms of service")],
+    "product-compatibility-warnings": [(
+        "A reference to the confirmed alert travels with the order.",
+        "The text they accepted and the time are saved with the order.")],
+    "buy-it-now-skips-checkbox-shopify": [(
+        "blocks an order that arrives without the confirmation, including with Buy it now. <a",
+        "blocks an order that arrives without the confirmation, including with Buy it now. The accepted text and the time are saved with the order. <a")],
+    "custom-products-eu-withdrawal-notice": [(
+        "On Pro, customers must also tick a confirmation before checkout.</p>",
+        "On Pro, customers must also tick a confirmation before checkout, and the text they accepted is saved with the order, with the time.</p>")],
+    "produit-personnalise-droit-retractation": [(
+        "Avec Pro, le client doit en plus cocher une confirmation avant le paiement.</p>",
+        "Avec Pro, le client doit en plus cocher une confirmation avant le paiement. Le texte accept\u00e9 et l'heure sont enregistr\u00e9s avec la commande.</p>")],
+}
+for _slug, _pairs in _RECORD_FIXES.items():
+    _g = GUIDES[_slug]
+    _body = _g[5]
+    for _old, _new in _pairs:
+        _body = _fix(_body, _old, _new)
+    GUIDES[_slug] = _g[:5] + (_body,) + tuple(_g[6:])
+    GUIDE_DATES[_slug] = "2026-12-24"
