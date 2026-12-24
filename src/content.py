@@ -328,3 +328,40 @@ HOME_FAQ = [
 ]
 for _q, _a2 in HOME_FAQ:
     assert _q in HOME and _a2 in HOME, _q
+
+# --- 2026-12-24: the cart only shows alerts that require confirmation (Pro).
+# Informational notices appear on the product page. Keep every page accurate.
+def _fix(text, old, new):
+    assert text.count(old) == 1, (text.count(old), old)
+    return text.replace(old, new)
+
+
+HOME = _fix(HOME, "Add important notices on product pages and the cart page.",
+            "Add important notices on product pages. Pro repeats required confirmations in the cart.")
+HOME_META = dict(HOME_META, description="Add targeted product warnings in Shopify with Heedly and ask customers to confirm them before checkout. Free warning generator and demo. Free plan available.")
+GENERATOR = _fix(GENERATOR, "Heedly displays targeted product and cart warnings. Its free plan",
+                 "Heedly displays targeted warnings on product pages. Its free plan")
+PARTNERS = _fix(PARTNERS, "Notices are app blocks for the product page and cart page, plus an app embed for the cart drawer.",
+                "Notices are an app block on the product page. On Pro, required confirmations also appear in the cart page and, through an app embed, in the cart drawer.")
+PARTNERS = _fix(PARTNERS, "add the Product alert block to the product page and the Cart confirmation block to the cart page. If the theme",
+                "add the Product alert block to the product page. On Pro, also add the Cart confirmation block to the cart page. If the theme")
+_BODY_FIXES = {
+    "product-warning-examples-shopify": [("display notices on supported product and full cart pages", "display notices on supported product pages")],
+    "final-sale-notice-online-store": [("Heedly shows the notice on the product page and in the cart on the products you choose, and on the Pro plan it can require the customer to confirm it before checkout.",
+                                        "Heedly shows the notice on the page of the products you choose. On the Pro plan it can require the customer to confirm it before checkout, and it then repeats the notice in the cart.")],
+    "pre-order-shipping-notice": [("Heedly can show the ship-date notice on the product page and in the cart, and on the Pro plan require the customer to tick a confirmation before checkout.",
+                                   "Heedly can show the ship-date notice on the product page. On the Pro plan it can require the customer to tick a confirmation before checkout, and it then repeats the notice in the cart.")],
+    "terms-checkbox-before-checkout": [("Heedly shows your notice on the product page and in the cart, on the products and collections you choose.",
+                                        "Heedly shows your notice on the page of the products and collections you choose.")],
+}
+for _slug, _pairs in _BODY_FIXES.items():
+    _g = list(GUIDES[_slug])
+    for _old, _new in _pairs:
+        _g[5] = _fix(_g[5], _old, _new)
+    GUIDES[_slug] = tuple(_g)
+_g = list(GUIDES["prop-65-warning-online-store"])
+import re as _re
+_m = _re.search(r", and the cart block if you also want it in the cart", _g[5])
+assert _m
+_g[5] = _g[5].replace(_m.group(0), "", 1)
+GUIDES["prop-65-warning-online-store"] = tuple(_g)

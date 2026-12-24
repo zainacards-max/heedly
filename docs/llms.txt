@@ -1,6 +1,6 @@
 # Heedly: Product Warnings
 
-> Shopify app that shows targeted product notices on product pages, the cart and the cart drawer. The Pro plan can require customers to confirm a notice before checkout; the confirmation is saved with the order and enforced by Shopify checkout validation, including Buy it now. Free plan: unlimited informational notices. Pro: $4.99/month. Heedly does not guarantee legal compliance.
+> Shopify app that shows targeted product notices on product pages. The Pro plan can require customers to confirm a notice before checkout, repeats it in the cart page and cart drawer, and saves the confirmation with the order and enforced by Shopify checkout validation, including Buy it now. Free plan: unlimited informational notices. Pro: $4.99/month. Heedly does not guarantee legal compliance.
 
 ## Main pages
 - [Home](https://zainacards-max.github.io/heedly/)

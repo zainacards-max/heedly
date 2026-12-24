@@ -209,8 +209,8 @@ def main():
     urls = "".join(f"<url><loc>{SITE_URL + p}</loc><lastmod>{lastmod(p)}</lastmod></url>\n" for p in PAGES)
     # Plain-text summary for AI assistants and other text readers (llmstxt.org convention).
     lines = ["# Heedly: Product Warnings", "",
-             "> Shopify app that shows targeted product notices on product pages, the cart and the cart drawer. "
-             "The Pro plan can require customers to confirm a notice before checkout; the confirmation is saved with "
+             "> Shopify app that shows targeted product notices on product pages. "
+             "The Pro plan can require customers to confirm a notice before checkout, repeats it in the cart page and cart drawer, and saves the confirmation with "
              "the order and enforced by Shopify checkout validation, including Buy it now. Free plan: unlimited "
              "informational notices. Pro: $4.99/month. Heedly does not guarantee legal compliance.", "",
              "## Main pages", "- [Home](%s)" % SITE_URL, "- [Shopify App Store listing](%s)" % APP_URL,
