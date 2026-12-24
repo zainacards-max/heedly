@@ -14,6 +14,7 @@
 
   var loaded = false;
   function loadAnalytics() {
+    window["ga-disable-" + GA_ID] = false;
     if (loaded) return;
     loaded = true;
     window.dataLayer = window.dataLayer || [];
@@ -24,6 +25,22 @@
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
     document.head.appendChild(s);
+  }
+
+  // Changing one's mind has to work as well as accepting: stop measuring now
+  // and remove the cookies already set.
+  function forget() {
+    window["ga-disable-" + GA_ID] = true;
+    document.cookie.split(";").forEach(function (pair) {
+      var name = pair.split("=")[0].trim();
+      if (name.indexOf("_ga") !== 0) return;
+      var host = location.hostname;
+      ["", "; domain=" + host, "; domain=." + host].forEach(function (domain) {
+        ["/", "/heedly/"].forEach(function (path) {
+          document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=" + path + domain;
+        });
+      });
+    });
   }
 
   function hide(banner) {
@@ -49,6 +66,7 @@
       save(choice);
       hide(banner);
       if (choice === "granted") loadAnalytics();
+      else forget();
     });
     document.body.appendChild(banner);
   }
