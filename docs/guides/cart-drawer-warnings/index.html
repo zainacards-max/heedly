@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart drawer warnings on Shopify: show a required notice in the slide-out cart – Heedly</title>
+<meta name="description" content="Why cart-page checkboxes miss the slide-out cart drawer on Shopify themes, and how to show a required product notice inside the drawer with Heedly.">
+<link rel="canonical" href="https://zainacards-max.github.io/heedly/guides/cart-drawer-warnings/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cart drawer warnings on Shopify: show a required notice in the slide-out cart – Heedly">
+<meta property="og:description" content="Why cart-page checkboxes miss the slide-out cart drawer on Shopify themes, and how to show a required product notice inside the drawer with Heedly.">
+<meta property="og:url" content="https://zainacards-max.github.io/heedly/guides/cart-drawer-warnings/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/consent.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cart drawer warnings: show a required notice in the slide-out cart", "description": "Why cart-page checkboxes miss the slide-out cart drawer on Shopify themes, and how to show a required product notice inside the drawer with Heedly.", "inLanguage": "en", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": "https://zainacards-max.github.io/heedly/guides/cart-drawer-warnings/", "author": {"@type": "Organization", "name": "Heedly", "url": "https://zainacards-max.github.io/heedly/"}, "publisher": {"@type": "Organization", "name": "Heedly", "url": "https://zainacards-max.github.io/heedly/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Heedly", "item": "https://zainacards-max.github.io/heedly/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://zainacards-max.github.io/heedly/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cart drawer warnings: show a required notice in the slide-out cart", "item": "https://zainacards-max.github.io/heedly/guides/cart-drawer-warnings/"}]}</script>
+</head>
+<body>
+<a class="sv-skip" href="#main">Skip to content</a>
+<nav class="sv-region sv-nav" aria-label="Heedly"> <div class="sv-wrap"> <a class="sv-brand" href="../../"><span class="sv-brand-mark" aria-hidden="true">H</span>Heedly</a> <div class="sv-nav-links"><a class="sv-desktop-nav" href="../../product-warning-generator/">Free tool</a><a class="sv-desktop-nav" href="../../guides/">Guides</a> <a class="sv-desktop-nav" href="../../#heedly-demo">Try the demo</a> <a class="sv-desktop-nav" href="../../#heedly-pricing">Pricing</a> <a class="sv-desktop-nav" href="../../contact/">Contact</a> <a class="sv-btn" href="https://apps.shopify.com/heedly-product-warnings?utm_source=heedly-site&amp;utm_medium=referral&amp;utm_campaign=guide-cart-drawer-warnings&amp;utm_content=nav" data-app-link="nav">Install Heedly <span aria-hidden="true">↗</span></a> </div> </div> </nav>
+<main id="main">
+<article class="sv-region sv-block" lang="en"><div class="sv-wrap"><div class="sv-guide-reading"> <a class="sv-back-link" href="../../guides/">← All guides</a> <h1>Cart drawer warnings: show a required notice in the slide-out cart</h1> <p class="sv-guide-date">2026-12-24 · Heedly</p> <div class="sv-guide-content"><p>Many Shopify themes can open a slide-out cart drawer instead of sending shoppers to the cart page. That changes where a required notice has to appear: a checkbox that only lives on the cart page is never seen by customers who check out from the drawer.</p>
+<h2>Why the drawer is a blind spot</h2>
+<p>A cart page is a theme template, so app blocks can be added to it in the theme editor. A cart drawer is not a template. It is part of the theme's layout and is redrawn by the theme's own script whenever the cart changes. A block added to the cart page does not appear there.</p>
+<p>The result is a gap. The shopper adds a made-to-order item from a collection page, the drawer opens, they press Checkout, and they never saw the condition you wanted them to confirm.</p>
+<h2>What a drawer notice needs to do</h2>
+<ul>
+<li><strong>Appear next to the drawer's checkout button</strong>, only when the cart contains a product with a required notice.</li>
+<li><strong>Survive cart updates.</strong> Themes redraw the drawer when quantities change, so the notice has to come back each time.</li>
+<li><strong>Remember the answer.</strong> A confirmation ticked on the product page should already be ticked in the drawer.</li>
+<li><strong>Never be the only barrier.</strong> Express buttons and direct checkout links can skip the drawer entirely, so the real check has to happen at checkout.</li>
+</ul>
+<h2>How Heedly handles the drawer</h2>
+<p>Heedly's Pro plan includes a <em>Cart drawer confirmation</em> app embed. Once it is enabled, the required notices for the products in the cart are shown directly above the drawer's checkout button, and they are refreshed when the cart changes. It uses the same confirmation as the product page and the cart page, so a customer confirms once.</p>
+<p>Checkout validation stays the final barrier: if an order reaches checkout without the confirmation, including through Buy it now, checkout asks the customer to go back and confirm.</p>
+<h2>Set it up</h2>
+<ol>
+<li>Install <a href="https://apps.shopify.com/heedly-product-warnings?utm_source=heedly-site&amp;utm_medium=referral&amp;utm_campaign=guide-cart-drawer-warnings&amp;utm_content=cta" data-app-link="cta">Heedly: Product Warnings</a> and choose Pro.</li>
+<li>Create an alert, choose its products and turn on <em>Require customers to confirm</em>.</li>
+<li>In your Shopify admin, open Online Store &gt; Themes &gt; Customize &gt; App embeds and enable <em>Cart drawer confirmation</em>.</li>
+<li>Add the alert product to the cart from a collection page and check the drawer.</li>
+</ol>
+<h2>Test before you rely on it</h2>
+<ul>
+<li>Add the product, open the drawer: the notice and checkbox are visible above Checkout.</li>
+<li>Change the quantity: the notice is still there.</li>
+<li>Remove the product: the notice disappears.</li>
+<li>Try to check out without ticking: checkout asks for the confirmation.</li>
+<li>Tick the box and check out: the order goes through.</li>
+</ul>
+<p>The drawer embed is built for themes that follow Shopify's standard drawer structure, such as Dawn and Horizon. Heavily customized drawers and third-party cart apps may behave differently, which is another reason checkout validation matters. If your theme's drawer does not show the notice, <a href="../../contact/">contact us</a> with your theme name.</p>
+<p><a class="sv-btn" href="https://apps.shopify.com/heedly-product-warnings?utm_source=heedly-site&amp;utm_medium=referral&amp;utm_campaign=guide-cart-drawer-warnings&amp;utm_content=cta" data-app-link="cta">Add drawer confirmation with Heedly</a></p><h2>Related guides</h2><ul><li><a href="../../guides/final-sale-notice-online-store/">Final sale and no-returns notices: how to show them before the purchase</a></li><li><a href="../../guides/pre-order-shipping-notice/">Pre-orders and long lead times: how to state a ship date customers can rely on</a></li><li><a href="../../guides/terms-checkbox-before-checkout/">&quot;I agree&quot; checkboxes before checkout: when they help and how to add one</a></li></ul></div> </div></div></article>
+</main>
+<footer class="sv-region sv-footer"> <div class="sv-wrap"><div><a class="sv-brand" href="../../"><span class="sv-brand-mark" aria-hidden="true">H</span>Heedly</a><p>Shopify merchant tools. Heedly: Product Warnings is developed by zaris.</p></div> <div class="sv-footer-links"><a href="../../product-warning-generator/">Free warning generator</a><a href="../../guides/">Merchant guides</a><a href="../../partners/">For agencies</a><a href="../../contact/">Contact</a><a href="https://apps.shopify.com/heedly-product-warnings?utm_source=heedly-site&amp;utm_medium=referral&amp;utm_campaign=guide-cart-drawer-warnings&amp;utm_content=footer" data-app-link="footer">Shopify App Store ↗</a><a href="https://heedly-ipg8.onrender.com/privacy">Privacy policy</a><a href="#" data-consent-reopen>Cookie settings</a></div> </div> </footer>
+</body>
+</html>

@@ -208,3 +208,123 @@ _NEW_CARDS = """ <a class="sv-feature" href="/blogs/shopify-guides/final-sale-no
 _anchor = '<a class="sv-feature" href="/blogs/shopify-guides/prop-65-warning-online-store"'
 _end = GUIDES_INDEX.index("</a>", GUIDES_INDEX.index(_anchor)) + len("</a>")
 GUIDES_INDEX = GUIDES_INDEX[:_end] + _NEW_CARDS + GUIDES_INDEX[_end:]
+
+# --- 2026-12-24: generator templates, cart drawer + compatibility guides, partners page ---
+GENERATOR = GENERATOR.replace(
+    '<option value="custom">Personalization</option>',
+    '<option value="custom">Personalization</option><option value="preorder">Pre-order</option>'
+    '<option value="madetoorder">Made to order</option><option value="finalsale">Final sale / no returns</option>',
+).replace(
+    "Create a clear product notice in English, French, German or Spanish.",
+    "Create a clear product notice in English, French, German or Spanish: care, shipping, compatibility, personalization, pre-order, made-to-order or final sale.",
+)
+assert 'value="finalsale"' in GENERATOR
+
+# Publication date shown on each guide (default: 2026-12-19).
+GUIDE_DATES = {
+    "prop-65-warning-online-store": "2026-12-21",
+    "final-sale-notice-online-store": "2026-12-21",
+    "pre-order-shipping-notice": "2026-12-21",
+    "terms-checkbox-before-checkout": "2026-12-21",
+    "cart-drawer-warnings": "2026-12-24",
+    "product-compatibility-warnings": "2026-12-24",
+}
+
+GUIDES["cart-drawer-warnings"] = (
+    "en",
+    "Cart drawer warnings on Shopify: show a required notice in the slide-out cart – Heedly",
+    "Why cart-page checkboxes miss the slide-out cart drawer on Shopify themes, and how to show a required product notice inside the drawer with Heedly.",
+    "Cart drawer warnings: show a required notice in the slide-out cart",
+    "← All guides",
+    """<p>Many Shopify themes can open a slide-out cart drawer instead of sending shoppers to the cart page. That changes where a required notice has to appear: a checkbox that only lives on the cart page is never seen by customers who check out from the drawer.</p>
+<h2>Why the drawer is a blind spot</h2>
+<p>A cart page is a theme template, so app blocks can be added to it in the theme editor. A cart drawer is not a template. It is part of the theme's layout and is redrawn by the theme's own script whenever the cart changes. A block added to the cart page does not appear there.</p>
+<p>The result is a gap. The shopper adds a made-to-order item from a collection page, the drawer opens, they press Checkout, and they never saw the condition you wanted them to confirm.</p>
+<h2>What a drawer notice needs to do</h2>
+<ul>
+<li><strong>Appear next to the drawer's checkout button</strong>, only when the cart contains a product with a required notice.</li>
+<li><strong>Survive cart updates.</strong> Themes redraw the drawer when quantities change, so the notice has to come back each time.</li>
+<li><strong>Remember the answer.</strong> A confirmation ticked on the product page should already be ticked in the drawer.</li>
+<li><strong>Never be the only barrier.</strong> Express buttons and direct checkout links can skip the drawer entirely, so the real check has to happen at checkout.</li>
+</ul>
+<h2>How Heedly handles the drawer</h2>
+<p>Heedly's Pro plan includes a <em>Cart drawer confirmation</em> app embed. Once it is enabled, the required notices for the products in the cart are shown directly above the drawer's checkout button, and they are refreshed when the cart changes. It uses the same confirmation as the product page and the cart page, so a customer confirms once.</p>
+<p>Checkout validation stays the final barrier: if an order reaches checkout without the confirmation, including through Buy it now, checkout asks the customer to go back and confirm.</p>
+<h2>Set it up</h2>
+<ol>
+<li>Install <a href="APP_URL">Heedly: Product Warnings</a> and choose Pro.</li>
+<li>Create an alert, choose its products and turn on <em>Require customers to confirm</em>.</li>
+<li>In your Shopify admin, open Online Store &gt; Themes &gt; Customize &gt; App embeds and enable <em>Cart drawer confirmation</em>.</li>
+<li>Add the alert product to the cart from a collection page and check the drawer.</li>
+</ol>
+<h2>Test before you rely on it</h2>
+<ul>
+<li>Add the product, open the drawer: the notice and checkbox are visible above Checkout.</li>
+<li>Change the quantity: the notice is still there.</li>
+<li>Remove the product: the notice disappears.</li>
+<li>Try to check out without ticking: checkout asks for the confirmation.</li>
+<li>Tick the box and check out: the order goes through.</li>
+</ul>
+<p>The drawer embed is built for themes that follow Shopify's standard drawer structure, such as Dawn and Horizon. Heavily customized drawers and third-party cart apps may behave differently, which is another reason checkout validation matters. If your theme's drawer does not show the notice, <a href="/pages/contact">contact us</a> with your theme name.</p>
+<p><a class="sv-btn" href="APP_URL">Add drawer confirmation with Heedly</a></p>""",
+)
+
+GUIDES["product-compatibility-warnings"] = (
+    "en",
+    "Product compatibility warnings: reduce wrong-fit orders in your online store – Heedly",
+    "How to write and place a compatibility warning for parts, accessories and electronics, with wording examples and a way to make customers confirm fitment on Shopify.",
+    "Product compatibility warnings: how to reduce wrong-fit orders",
+    "← All guides",
+    """<p>Car parts, phone cases, printer cartridges, chargers, replacement filters: when a product only works with specific models, wrong-fit orders become returns, refunds and bad reviews. A clear compatibility warning, shown at the right moment, helps customers catch the mistake before they pay.</p>
+<h2>Why the product description is not enough</h2>
+<p>Compatibility details usually sit in a long description or a specification table. A shopper who looks only at the photo and the price can miss them. The information was on the page, but not where the decision was made.</p>
+<h2>What a good compatibility warning says</h2>
+<ul>
+<li><strong>What to check:</strong> the model number, the year, the connector type or the dimension that matters.</li>
+<li><strong>Where to find it:</strong> "the model number is on the label under the device".</li>
+<li><strong>What happens if it is wrong:</strong> your real return or exchange terms for wrong-fit orders.</li>
+</ul>
+<h2>Wording examples</h2>
+<blockquote><p>Check before you order: this part fits 2019 to 2023 models only. Your model year is on the sticker inside the driver's door.</p></blockquote>
+<blockquote><p>Compatible with USB-C devices only. It does not fit Lightning or Micro-USB ports.</p></blockquote>
+<blockquote><p>Measure first: this cover fits tables up to 180 cm long. See the size guide below.</p></blockquote>
+<p>Keep one fact per notice. If a product has three constraints, lead with the one that causes the most returns. The <a href="/pages/product-warning-generator">free warning generator</a> includes a compatibility template you can edit.</p>
+<h2>Target the warning, don't show it everywhere</h2>
+<p>A warning that appears on every product is quickly ignored. Show each compatibility notice only on the products it applies to: a collection ("2019 to 2023 parts"), a tag ("usb-c") or a vendor. In Heedly you pick the products, collections, tags or vendors for each alert, and the free plan includes unlimited alerts.</p>
+<h2>Ask for confirmation on high-return items</h2>
+<p>For expensive parts or items you cannot resell after opening, ask the customer to confirm the check: "I confirm I have checked my model number." On Heedly's Pro plan the customer ticks this before checkout, the confirmation is saved with the order, and checkout blocks orders that reach it without the tick. When a customer later says "nobody told me", you can see what they confirmed.</p>
+<p>A confirmation does not replace your legal return obligations. It makes sure the customer saw the information.</p>
+<h2>Checklist</h2>
+<ul>
+<li>One clear compatibility fact per product group.</li>
+<li>Notice placed next to the Add to cart button.</li>
+<li>Notice repeated in the cart.</li>
+<li>Confirmation required on high-return or non-resellable items.</li>
+<li>Wrong-fit return terms stated on your policy page.</li>
+</ul>
+<p><a class="sv-btn" href="APP_URL">Add compatibility warnings with Heedly</a></p>""",
+)
+
+_CARDS_1224 = """ <a class="sv-feature" href="/blogs/shopify-guides/cart-drawer-warnings" lang="en"><h2>Cart drawer warnings on Shopify</h2><p>Why cart-page checkboxes miss the slide-out drawer, and how to show a required notice inside it.</p><span>Read guide →</span></a> <a class="sv-feature" href="/blogs/shopify-guides/product-compatibility-warnings" lang="en"><h2>Product compatibility warnings</h2><p>Reduce wrong-fit orders for parts, accessories and electronics with a clear, targeted notice.</p><span>Read guide →</span></a>"""
+_a = '<a class="sv-feature" href="/blogs/shopify-guides/terms-checkbox-before-checkout"'
+_e = GUIDES_INDEX.index("</a>", GUIDES_INDEX.index(_a)) + len("</a>")
+GUIDES_INDEX = GUIDES_INDEX[:_e] + _CARDS_1224 + GUIDES_INDEX[_e:]
+
+PARTNERS_META = {
+    "title": "Heedly for Shopify agencies, developers and freelancers",
+    "description": "Use Heedly on client stores to show product notices and require customer confirmation before checkout, without custom theme code. Setup notes for Shopify partners.",
+}
+PARTNERS = """<section class="sv-region sv-block" lang="en"><div class="sv-wrap"> <div class="sv-heading"><h1>Heedly for Shopify agencies and developers</h1><p>When a client asks for "a warning on these products" or "a checkbox customers must tick before buying", you can set it up in minutes instead of writing and maintaining theme code.</p><div class="sv-actions"><a class="sv-btn" href="APP_URL">View Heedly on the Shopify App Store <span aria-hidden="true">↗</span></a><a class="sv-btn sv-secondary" href="mailto:SUPPORT_EMAIL?subject=Heedly%20partner%20question">Email us</a></div></div>
+<div class="sv-feature-grid"> <article class="sv-feature"><h2>The requests it covers</h2><p>Final sale and no-returns notices, made-to-order lead times, pre-order ship dates, compatibility checks, care and safety information, California Prop 65 text, country-specific notices.</p></article> <article class="sv-feature"><h2>No theme code to maintain</h2><p>Notices are app blocks for the product page and cart page, plus an app embed for the cart drawer. They are added and moved in the theme editor, like any other block.</p></article> <article class="sv-feature"><h2>Enforced at checkout</h2><p>On Pro, a required confirmation is checked by Shopify checkout validation, including Buy it now. It does not depend on Shopify Plus checkout extensions.</p></article> <article class="sv-feature"><h2>Built for multilingual stores</h2><p>Each notice can be translated, with right-to-left support for Arabic and Hebrew storefronts. The admin is available in English, French, Spanish and German.</p></article> <article class="sv-feature"><h2>Free plan for simple cases</h2><p>Unlimited informational notices with product, collection, tag and vendor targeting are free. Pro ($4.99/month) adds required confirmation and visitor country targeting.</p></article> <article class="sv-feature"><h2>Test on development stores</h2><p>Shopify does not bill app subscriptions on eligible development stores, so you can build and test the full Pro flow before the client's store goes live.</p></article> </div>
+<div class="sv-guide-reading"><div class="sv-guide-content"> <h2>Typical setup on a client store</h2> <ol> <li>Install Heedly from the Shopify App Store.</li> <li>Create one alert per rule. The <a href="/pages/product-warning-generator">free generator</a> gives you a starting text for final sale, made to order, pre-order, compatibility and care.</li> <li>Choose where each alert shows: products, collections, tags or vendors.</li> <li>In the theme editor, add the Product alert block to the product page and the Cart confirmation block to the cart page. If the theme uses a cart drawer, enable the Cart drawer confirmation embed under App embeds.</li> <li>On Pro, turn on required confirmation and test checkout, including Buy it now.</li> </ol> <h2>What Heedly does not do</h2> <p>Heedly displays the merchant's notices and records the customer's confirmation with the order. It does not write legal text for the merchant and it does not guarantee legal compliance or prevent disputes. The merchant remains responsible for the accuracy of each notice.</p> <h2>Questions, edge cases, theme issues</h2> <p>If a client's theme behaves differently, or you need something Heedly doesn't do yet, write to <a href="mailto:SUPPORT_EMAIL?subject=Heedly%20partner%20question">SUPPORT_EMAIL</a>. Replies come from the developer. Useful resources for client handover: the <a href="/blogs/shopify-guides/add-product-warnings-shopify">setup guide</a>, the <a href="/blogs/shopify-guides/cart-drawer-warnings">cart drawer guide</a> and the <a href="/pages/product-warning-generator">free notice generator</a>.</p> </div></div>
+</div></section>"""
+
+# Home: FAQ data reused for structured data.
+HOME_FAQ = [
+    ("Can I start without paying?", "Yes. The Free plan includes unlimited informational alerts and targeting. Pro adds mandatory checkout acknowledgement and visitor country targeting."),
+    ("Where does the confirmation appear?", "On supported product and full cart pages with the app blocks enabled. On compatible themes, Pro can also show it in the sliding cart drawer when the Cart drawer confirmation app embed is enabled. Pro also validates acknowledgement at checkout."),
+    ("Does Heedly guarantee legal compliance?", "No. Heedly helps communicate merchant-provided notices. You are responsible for the accuracy and suitability of your warnings."),
+    ("How do I install it?", "Open Heedly: Product Warnings in the Shopify App Store, install it, and follow the setup instructions to enable the theme app blocks."),
+]
+for _q, _a2 in HOME_FAQ:
+    assert _q in HOME and _a2 in HOME, _q

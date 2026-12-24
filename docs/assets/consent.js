@@ -57,6 +57,16 @@
     var choice = read();
     if (choice === "granted") loadAnalytics();
     else if (choice !== "denied") showBanner();
+    // Count clicks to the App Store listing (only when analytics was accepted).
+    document.addEventListener("click", function (e) {
+      var app = e.target.closest ? e.target.closest("[data-app-link]") : null;
+      if (!app || !loaded || typeof window.gtag !== "function") return;
+      window.gtag("event", "app_store_click", {
+        link_placement: app.getAttribute("data-app-link"),
+        page_path: location.pathname,
+        transport_type: "beacon"
+      });
+    });
     document.addEventListener("click", function (e) {
       var link = e.target.closest ? e.target.closest("[data-consent-reopen]") : null;
       if (!link) return;

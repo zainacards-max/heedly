@@ -1,0 +1,24 @@
+# Heedly: Product Warnings
+
+> Shopify app that shows targeted product notices on product pages, the cart and the cart drawer. The Pro plan can require customers to confirm a notice before checkout; the confirmation is saved with the order and enforced by Shopify checkout validation, including Buy it now. Free plan: unlimited informational notices. Pro: $4.99/month. Heedly does not guarantee legal compliance.
+
+## Main pages
+- [Home](https://zainacards-max.github.io/heedly/)
+- [Shopify App Store listing](https://apps.shopify.com/heedly-product-warnings)
+- [Free product warning generator](https://zainacards-max.github.io/heedly/product-warning-generator/)
+- [Free Prop 65 warning generator](https://zainacards-max.github.io/heedly/prop-65-warning-generator/)
+- [For agencies and developers](https://zainacards-max.github.io/heedly/partners/)
+
+## Guides
+- [How to add product warnings in Shopify](https://zainacards-max.github.io/heedly/guides/add-product-warnings-shopify/)
+- [How to require customer acknowledgement before checkout on Shopify](https://zainacards-max.github.io/heedly/guides/require-customer-acknowledgement-shopify/)
+- [Product warning examples for Shopify stores: 4 useful templates](https://zainacards-max.github.io/heedly/guides/product-warning-examples-shopify/)
+- [Comment ajouter un avertissement produit sur Shopify ?](https://zainacards-max.github.io/heedly/guides/ajouter-avertissement-produit-shopify/)
+- [Produkthinweise in Shopify hinzufügen und testen](https://zainacards-max.github.io/heedly/guides/produkthinweise-shopify-hinzufuegen/)
+- [Cómo añadir avisos de producto en Shopify](https://zainacards-max.github.io/heedly/guides/anadir-avisos-producto-shopify/)
+- [Prop 65 warnings for online stores: what to show and where](https://zainacards-max.github.io/heedly/guides/prop-65-warning-online-store/)
+- [Final sale and no-returns notices: how to show them before the purchase](https://zainacards-max.github.io/heedly/guides/final-sale-notice-online-store/)
+- [Pre-orders and long lead times: how to state a ship date customers can rely on](https://zainacards-max.github.io/heedly/guides/pre-order-shipping-notice/)
+- ["I agree" checkboxes before checkout: when they help and how to add one](https://zainacards-max.github.io/heedly/guides/terms-checkbox-before-checkout/)
+- [Cart drawer warnings: show a required notice in the slide-out cart](https://zainacards-max.github.io/heedly/guides/cart-drawer-warnings/)
+- [Product compatibility warnings: how to reduce wrong-fit orders](https://zainacards-max.github.io/heedly/guides/product-compatibility-warnings/)

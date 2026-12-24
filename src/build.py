@@ -4,6 +4,7 @@ Usage: python3 src/build.py
 SITE_URL is the public address; change it here if a custom domain is added later.
 """
 import html
+import json
 import os
 import re
 import shutil
@@ -11,19 +12,43 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from content import (HOME, HOME_META, GENERATOR, GEN_META, CONTACT, CONTACT_META,
-                     GUIDES_INDEX, GUIDES_META, GUIDES, HREFLANG_GROUP, P65_META, P65_TOOL)
+                     GUIDES_INDEX, GUIDES_META, GUIDES, HREFLANG_GROUP, P65_META, P65_TOOL,
+                     GUIDE_DATES, PARTNERS, PARTNERS_META, HOME_FAQ)
 
 SITE_URL = "https://zainacards-max.github.io/heedly/"
 APP_URL = "https://apps.shopify.com/heedly-product-warnings"
 SUPPORT_EMAIL = "heedly.support@gmail.com"
 PRIVACY_URL = "https://heedly-ipg8.onrender.com/privacy"
-UPDATED = "2026-12-21"
+UPDATED = "2026-12-24"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs")
 
 # page path (relative to site root, "" = home) -> output file
 PAGES = []
+
+
+def campaign(page):
+    """utm_campaign value for a page: home, guides, guide-<slug>, <tool-slug>."""
+    if not page:
+        return "home"
+    parts = page.strip("/").split("/")
+    return "guide-" + parts[1] if parts[0] == "guides" and len(parts) > 1 else parts[0]
+
+
+def tag_app_links(fragment, page, placement):
+    """Add UTM parameters to every link to the App Store listing, so Google
+    Analytics on the listing can tell which page and which button sent the visit."""
+    url = "%s?utm_source=heedly-site&amp;utm_medium=referral&amp;utm_campaign=%s&amp;utm_content=%s" % (
+        APP_URL, campaign(page), placement)
+    return fragment.replace('href="%s"' % APP_URL, 'href="%s" data-app-link="%s"' % (url, placement))
+
+
+def json_ld(data):
+    return '\n<script type="application/ld+json">%s</script>' % json.dumps(data, ensure_ascii=False)
+
+
+ORG = {"@type": "Organization", "name": "Heedly", "url": SITE_URL}
 
 
 def rel(from_path, to_path):
@@ -50,6 +75,8 @@ def rewrite_links(body, page):
             return rel(page, "prop-65-warning-generator/")
         if old == "/pages/contact":
             return rel(page, "contact/")
+        if old == "/pages/partners":
+            return rel(page, "partners/")
         return old
 
     body = re.sub(r'href="(/[^"]*)"', lambda m: 'href="%s"' % target(m.group(1)), body)
@@ -64,10 +91,10 @@ def nav(page):
 
 def footer(page):
     r = lambda p: rel(page, p)
-    return f"""<footer class="sv-region sv-footer"> <div class="sv-wrap"><div><a class="sv-brand" href="{r('')}"><span class="sv-brand-mark" aria-hidden="true">H</span>Heedly</a><p>Shopify merchant tools. Heedly: Product Warnings is developed by zaris.</p></div> <div class="sv-footer-links"><a href="{r('product-warning-generator/')}">Free warning generator</a><a href="{r('guides/')}">Merchant guides</a><a href="{r('contact/')}">Contact</a><a href="{APP_URL}">Shopify App Store ↗</a><a href="{PRIVACY_URL}">Privacy policy</a><a href="#" data-consent-reopen>Cookie settings</a></div> </div> </footer>"""
+    return f"""<footer class="sv-region sv-footer"> <div class="sv-wrap"><div><a class="sv-brand" href="{r('')}"><span class="sv-brand-mark" aria-hidden="true">H</span>Heedly</a><p>Shopify merchant tools. Heedly: Product Warnings is developed by zaris.</p></div> <div class="sv-footer-links"><a href="{r('product-warning-generator/')}">Free warning generator</a><a href="{r('guides/')}">Merchant guides</a><a href="{r('partners/')}">For agencies</a><a href="{r('contact/')}">Contact</a><a href="{APP_URL}">Shopify App Store ↗</a><a href="{PRIVACY_URL}">Privacy policy</a><a href="#" data-consent-reopen>Cookie settings</a></div> </div> </footer>"""
 
 
-def page_html(page, lang, title, description, main, scripts=(), alternates=None):
+def page_html(page, lang, title, description, main, scripts=(), alternates=None, ld=()):
     r = lambda p: rel(page, p)
     canonical = SITE_URL + page
     alt = ""
@@ -89,15 +116,15 @@ def page_html(page, lang, title, description, main, scripts=(), alternates=None)
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{canonical}">
 <link rel="icon" href="{r('assets/favicon.svg')}" type="image/svg+xml">
-<link rel="stylesheet" href="{r('assets/site.css')}">{js}
+<link rel="stylesheet" href="{r('assets/site.css')}">{js}{"".join(json_ld(d) for d in ld)}
 </head>
 <body>
 <a class="sv-skip" href="#main">Skip to content</a>
-{nav(page)}
+{tag_app_links(nav(page), page, "nav")}
 <main id="main">
-{rewrite_links(main, page)}
+{tag_app_links(rewrite_links(main, page), page, "cta")}
 </main>
-{footer(page)}
+{tag_app_links(footer(page), page, "footer")}
 </body>
 </html>
 """
@@ -111,8 +138,22 @@ def write(page, content):
     PAGES.append(page)
 
 
-def guide_main(page, lang, h1, back, body):
-    return f"""<article class="sv-region sv-block" lang="{lang}"><div class="sv-wrap"><div class="sv-guide-reading"> <a class="sv-back-link" href="/blogs/shopify-guides">{back}</a> <h1>{html.escape(h1)}</h1> <p class="sv-guide-date">2026-12-19 · Heedly</p> <div class="sv-guide-content">{body}</div> </div></div></article>"""
+def guide_date(slug):
+    return GUIDE_DATES.get(slug, "2026-12-19")
+
+
+def related(slug):
+    """Three other English guides, for internal linking."""
+    english = [s for s, g in GUIDES.items() if g[0] == "en" and s != slug]
+    start = (list(GUIDES).index(slug) * 2) % len(english)
+    picks = [english[(start + i) % len(english)] for i in range(3)]
+    items = "".join('<li><a href="/blogs/shopify-guides/%s">%s</a></li>' % (s, html.escape(GUIDES[s][3])) for s in picks)
+    return '<h2>Related guides</h2><ul>%s</ul>' % items
+
+
+def guide_main(page, lang, h1, back, body, slug):
+    extra = related(slug) if lang == "en" else ""
+    return f"""<article class="sv-region sv-block" lang="{lang}"><div class="sv-wrap"><div class="sv-guide-reading"> <a class="sv-back-link" href="/blogs/shopify-guides">{back}</a> <h1>{html.escape(h1)}</h1> <p class="sv-guide-date">{guide_date(slug)} · Heedly</p> <div class="sv-guide-content">{body}{extra}</div> </div></div></article>"""
 
 
 def main():
@@ -122,7 +163,18 @@ def main():
     for name in os.listdir(os.path.join(ROOT, "assets")):
         shutil.copy(os.path.join(ROOT, "assets", name), os.path.join(OUT, "assets", name))
 
-    write("", page_html("", "en", HOME_META["title"], HOME_META["description"], HOME, ["demo.js"]))
+    home_ld = [
+        {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Heedly: Product Warnings",
+         "applicationCategory": "BusinessApplication", "operatingSystem": "Shopify", "url": SITE_URL,
+         "description": HOME_META["description"], "publisher": ORG,
+         "offers": [
+             {"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"},
+             {"@type": "Offer", "name": "Pro", "price": "4.99", "priceCurrency": "USD"}]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in HOME_FAQ]},
+    ]
+    write("", page_html("", "en", HOME_META["title"], HOME_META["description"], HOME, ["demo.js"], ld=home_ld))
+    write("partners/", page_html("partners/", "en", PARTNERS_META["title"], PARTNERS_META["description"], PARTNERS))
     write("product-warning-generator/", page_html("product-warning-generator/", "en", GEN_META["title"],
           GEN_META["description"], GENERATOR, ["generator.js"]))
     write("prop-65-warning-generator/", page_html("prop-65-warning-generator/", "en", P65_META["title"],
@@ -134,8 +186,15 @@ def main():
     for slug, (lang, title, desc, h1, back, body) in GUIDES.items():
         page = "guides/%s/" % slug
         alternates = group if slug in HREFLANG_GROUP.values() else None
-        write(page, page_html(page, lang, title, desc, guide_main(page, lang, h1, back, body),
-                              alternates=alternates))
+        article = {"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc,
+                   "inLanguage": lang, "datePublished": guide_date(slug), "dateModified": guide_date(slug),
+                   "mainEntityOfPage": SITE_URL + page, "author": ORG, "publisher": ORG}
+        crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Heedly", "item": SITE_URL},
+            {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE_URL + "guides/"},
+            {"@type": "ListItem", "position": 3, "name": h1, "item": SITE_URL + page}]}
+        write(page, page_html(page, lang, title, desc, guide_main(page, lang, h1, back, body, slug),
+                              alternates=alternates, ld=[article, crumbs]))
 
     # 404 page: GitHub Pages serves it from the site root for any depth, so use absolute links.
     notfound = page_html("", "en", "Page not found – Heedly", "This page does not exist.",
@@ -144,7 +203,23 @@ def main():
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
         f.write(notfound.replace('<link rel="canonical" href="%s">' % SITE_URL, '<meta name="robots" content="noindex">'))
 
-    urls = "".join(f"<url><loc>{SITE_URL + p}</loc><lastmod>{UPDATED}</lastmod></url>\n" for p in PAGES)
+    def lastmod(p):
+        parts = p.strip("/").split("/")
+        return guide_date(parts[1]) if parts[0] == "guides" and len(parts) > 1 else UPDATED
+    urls = "".join(f"<url><loc>{SITE_URL + p}</loc><lastmod>{lastmod(p)}</lastmod></url>\n" for p in PAGES)
+    # Plain-text summary for AI assistants and other text readers (llmstxt.org convention).
+    lines = ["# Heedly: Product Warnings", "",
+             "> Shopify app that shows targeted product notices on product pages, the cart and the cart drawer. "
+             "The Pro plan can require customers to confirm a notice before checkout; the confirmation is saved with "
+             "the order and enforced by Shopify checkout validation, including Buy it now. Free plan: unlimited "
+             "informational notices. Pro: $4.99/month. Heedly does not guarantee legal compliance.", "",
+             "## Main pages", "- [Home](%s)" % SITE_URL, "- [Shopify App Store listing](%s)" % APP_URL,
+             "- [Free product warning generator](%sproduct-warning-generator/)" % SITE_URL,
+             "- [Free Prop 65 warning generator](%sprop-65-warning-generator/)" % SITE_URL,
+             "- [For agencies and developers](%spartners/)" % SITE_URL, "", "## Guides"]
+    lines += ["- [%s](%sguides/%s/)" % (g[3], SITE_URL, slug) for slug, g in GUIDES.items()]
+    with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
     with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
     # GitHub Pages project sites cannot serve /robots.txt at the domain root; this file
