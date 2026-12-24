@@ -22,3 +22,4 @@
 - ["I agree" checkboxes before checkout: when they help and how to add one](https://zainacards-max.github.io/heedly/guides/terms-checkbox-before-checkout/)
 - [Cart drawer warnings: show a required notice in the slide-out cart](https://zainacards-max.github.io/heedly/guides/cart-drawer-warnings/)
 - [Product compatibility warnings: how to reduce wrong-fit orders](https://zainacards-max.github.io/heedly/guides/product-compatibility-warnings/)
+- [Why customers can skip your Shopify checkbox with Buy it now, and how to fix it](https://zainacards-max.github.io/heedly/guides/buy-it-now-skips-checkbox-shopify/)
