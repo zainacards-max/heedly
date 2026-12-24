@@ -415,3 +415,112 @@ GUIDES_INDEX = GUIDES_INDEX.replace(_a, _card + _a, 1)
 # The tutorial shows the real app, so link it from the hero.
 HOME = _fix(HOME, "Free plan available. Pro adds mandatory confirmation.</p>",
             'Free plan available. Pro adds mandatory confirmation. <a href="https://youtu.be/xGJmBxxGzAI">Watch the 90-second tutorial</a></p>')
+
+# --- 2026-12-24: custom products and the EU right of withdrawal (EN + FR).
+GUIDES["custom-products-eu-withdrawal-notice"] = (
+    "en",
+    "Custom products and the EU right of withdrawal: what to tell customers – Heedly",
+    "Personalised goods are exempt from the EU 14-day right of withdrawal, but customers must be told before they order. What qualifies, where to say it and wording examples.",
+    "Custom products and the EU right of withdrawal: what to say before the order",
+    "\u2190 All guides",
+    """<p>If you sell online to consumers in the EU, they can normally change their mind within 14 days. Personalised products are an exception, with a condition many stores miss: you have to tell the customer <strong>before</strong> they order. This guide is general information, not legal advice. National rules add detail, so check the countries you sell to.</p>
+<h2>What the rule says</h2>
+<p>Directive 2011/83/EU lists the exceptions in Article 16. Three matter most for online stores:</p>
+<ul>
+<li>goods made to the customer's specifications or clearly personalised;</li>
+<li>goods that spoil or expire quickly;</li>
+<li>sealed goods that cannot be returned for health or hygiene reasons, once opened.</li>
+</ul>
+<p>Article 6 adds the condition. When there is no right of withdrawal, the seller must say so before the customer is bound by the order. It is also up to the seller to prove that this information was given.</p>
+<h2>Made to order is not the same as personalised</h2>
+<p>Producing an item after the order does not make it personalised. What counts is that it is made to this customer's own specifications.</p>
+<table>
+<thead><tr><th scope="col">Product</th><th scope="col">Exception?</th></tr></thead>
+<tbody>
+<tr><td>Ring engraved with the customer's text</td><td>Likely</td></tr>
+<tr><td>Curtains cut to the customer's measurements</td><td>Likely</td></tr>
+<tr><td>Standard mug that you produce after the order</td><td>Unlikely</td></tr>
+<tr><td>Sofa in one of your five standard colours</td><td>Not in France, says its public service site. Elsewhere, get advice</td></tr>
+</tbody>
+</table>
+<p>If the exception does not apply, a notice saying "no returns" does not remove the customer's right. It may also be misleading.</p>
+<p>When the exception does apply, it does not depend on whether you have started production. The EU Court of Justice decided this in case C-529/19 (M\u00f6bel Kraft, 2020), about a fitted kitchen.</p>
+<h2>Where to say it</h2>
+<ul>
+<li><strong>On the product page,</strong> next to the personalisation fields or the Add to cart button.</li>
+<li><strong>In your terms and return policy,</strong> with the same words.</li>
+<li><strong>Only on the products concerned.</strong> A store-wide "no returns" notice is wrong for your standard products.</li>
+</ul>
+<h2>Wording examples</h2>
+<blockquote><p>Made with your text. Because this item is personalised, the 14-day right of withdrawal does not apply. Your rights if it is faulty stay the same.</p></blockquote>
+<blockquote><p>Cut to your measurements. Please check them: this item cannot be returned if you change your mind.</p></blockquote>
+<p>The rule asks for information, not for a tick. A required confirmation is your choice: it adds a step, but it makes the notice hard to miss on expensive custom work.</p>
+<h2>How to show it on Shopify</h2>
+<p>You can write the notice in each product description, for free. With Heedly you write it once and show it only on the products, collections or tags you choose, in several languages. The Free plan covers this. On Pro, customers must also tick a confirmation before checkout.</p>
+<h2>Checklist</h2>
+<ul>
+<li>The product is really made to the customer's specifications.</li>
+<li>The notice is visible before Add to cart, without opening a tab.</li>
+<li>It is translated for each language you sell in.</li>
+<li>Standard products keep the normal 14-day information.</li>
+<li>Nothing suggests that faulty items cannot be returned.</li>
+</ul>
+<p><a class="sv-btn" href="APP_URL">Show the notice with Heedly</a></p>
+<p><small>Checked December 24, 2026. Sources: Directive 2011/83/EU, <a href="https://www.legislation.gov.uk/eudr/2011/83/chapter/III/2011-10-25/data.htm">Articles 6 and 16</a>; European Consumer Centre Netherlands, <a href="https://www.eccnederland.nl/en/news/cooling-period-customised-products">Cooling-off period for customised products</a> (case C-529/19); Service-Public (France), <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10485">right of withdrawal</a>. The rest of the table is our reading of the rule, not an official list.</small></p>""",
+)
+GUIDES["produit-personnalise-droit-retractation"] = (
+    "fr",
+    "Produit personnalis\u00e9 et droit de r\u00e9tractation : que dire au client ? \u2013 Heedly",
+    "Un produit personnalis\u00e9 \u00e9chappe au droit de r\u00e9tractation de 14 jours, \u00e0 condition d'en informer le client avant la commande. Cas concern\u00e9s, emplacement et exemples.",
+    "Produit personnalis\u00e9 et droit de r\u00e9tractation : que dire avant la commande ?",
+    "\u2190 Tous les guides",
+    """<p>Un consommateur qui ach\u00e8te en ligne dispose en principe de 14 jours pour changer d'avis. Les produits personnalis\u00e9s font exception, \u00e0 une condition souvent oubli\u00e9e : le client doit en \u00eatre inform\u00e9 <strong>avant</strong> de commander. Ce guide donne des informations g\u00e9n\u00e9rales et ne remplace pas un avis juridique.</p>
+<h2>Ce que dit la r\u00e8gle</h2>
+<p>En France, l'article L.221-28 du Code de la consommation dresse la liste des exceptions. Trois concernent souvent les boutiques en ligne :</p>
+<ul>
+<li>les biens confectionn\u00e9s selon les sp\u00e9cifications du consommateur ou nettement personnalis\u00e9s ;</li>
+<li>les biens qui se d\u00e9t\u00e9riorent ou se p\u00e9riment rapidement ;</li>
+<li>les biens descell\u00e9s apr\u00e8s la livraison, qui ne peuvent \u00eatre renvoy\u00e9s pour des raisons d'hygi\u00e8ne ou de protection de la sant\u00e9.</li>
+</ul>
+<p>Quand le droit de r\u00e9tractation ne s'applique pas, le vendeur doit l'indiquer avant la commande. La directive europ\u00e9enne 2011/83/UE pr\u00e9cise aussi que c'est \u00e0 lui de prouver qu'il a donn\u00e9 cette information.</p>
+<h2>Fabriqu\u00e9 sur commande ne veut pas dire personnalis\u00e9</h2>
+<p>Fabriquer un article apr\u00e8s la commande ne suffit pas. Il doit \u00eatre r\u00e9alis\u00e9 selon les sp\u00e9cifications de ce client.</p>
+<table>
+<thead><tr><th scope="col">Produit</th><th scope="col">Exception ?</th></tr></thead>
+<tbody>
+<tr><td>Bague grav\u00e9e avec le texte du client</td><td>Probable</td></tr>
+<tr><td>Rideaux coup\u00e9s aux mesures du client</td><td>Probable</td></tr>
+<tr><td>Tasse standard produite apr\u00e8s la commande</td><td>Peu probable</td></tr>
+<tr><td>Canap\u00e9 dans l'une de vos cinq couleurs standard</td><td>Non : choisir dans une gamme standard ne suffit pas, selon Service-Public</td></tr>
+</tbody>
+</table>
+<p>Si l'exception ne s'applique pas, \u00e9crire \u00ab ni repris ni \u00e9chang\u00e9 \u00bb ne supprime pas le droit du client. La mention peut m\u00eame l'induire en erreur.</p>
+<p>Si elle s'applique, peu importe que la fabrication ait commenc\u00e9 ou non. La Cour de justice de l'Union europ\u00e9enne l'a jug\u00e9 en 2020 dans l'affaire C-529/19 (M\u00f6bel Kraft), \u00e0 propos d'une cuisine \u00e9quip\u00e9e.</p>
+<h2>O\u00f9 l'indiquer</h2>
+<ul>
+<li><strong>Sur la page produit,</strong> pr\u00e8s des champs de personnalisation ou du bouton d'ajout au panier.</li>
+<li><strong>Dans vos CGV et votre politique de retour,</strong> avec les m\u00eames mots.</li>
+<li><strong>Seulement sur les produits concern\u00e9s.</strong> Une mention \u00ab aucun retour \u00bb sur toute la boutique est fausse pour vos produits standard.</li>
+</ul>
+<h2>Exemples de texte</h2>
+<blockquote><p>R\u00e9alis\u00e9 avec votre texte. Cet article \u00e9tant personnalis\u00e9, le droit de r\u00e9tractation de 14 jours ne s'applique pas. Vos garanties l\u00e9gales restent les m\u00eames.</p></blockquote>
+<blockquote><p>Coup\u00e9 \u00e0 vos mesures. V\u00e9rifiez-les bien : cet article ne peut pas \u00eatre retourn\u00e9 si vous changez d'avis.</p></blockquote>
+<p>La r\u00e8gle impose d'informer, pas de faire cocher une case. Une confirmation obligatoire reste votre choix : elle ajoute une \u00e9tape, mais le client ne peut plus manquer l'information sur un article sur mesure co\u00fbteux.</p>
+<h2>L'afficher sur Shopify</h2>
+<p>Vous pouvez \u00e9crire cette mention gratuitement dans chaque description. Avec Heedly, vous l'\u00e9crivez une fois et ne l'affichez que sur les produits, collections ou tags choisis, en plusieurs langues. Le plan Free suffit. Avec Pro, le client doit en plus cocher une confirmation avant le paiement.</p>
+<h2>\u00c0 v\u00e9rifier</h2>
+<ul>
+<li>Le produit est vraiment r\u00e9alis\u00e9 selon les sp\u00e9cifications du client.</li>
+<li>La mention est visible avant l'ajout au panier, sans ouvrir d'onglet.</li>
+<li>Elle est traduite dans chaque langue de vente.</li>
+<li>Les produits standard gardent l'information normale sur les 14 jours.</li>
+<li>Rien ne laisse croire qu'un article d\u00e9fectueux ne peut pas \u00eatre retourn\u00e9.</li>
+</ul>
+<p><a class="sv-btn" href="APP_URL">Afficher la mention avec Heedly</a></p>
+<p><small>V\u00e9rifi\u00e9 le 24 d\u00e9cembre 2026. Sources : Service-Public, <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F10485">droit de r\u00e9tractation du consommateur</a> ; directive 2011/83/UE, <a href="https://www.legislation.gov.uk/eudr/2011/83/chapter/III/2011-10-25/data.htm">articles 6 et 16</a> ; Centre europ\u00e9en des consommateurs des Pays-Bas, <a href="https://www.eccnederland.nl/en/news/cooling-period-customised-products">affaire C-529/19</a>. Le reste du tableau est notre lecture de la r\u00e8gle, pas une liste officielle.</small></p>""",
+)
+GUIDE_DATES["custom-products-eu-withdrawal-notice"] = "2026-12-24"
+GUIDE_DATES["produit-personnalise-droit-retractation"] = "2026-12-24"
+HREFLANG_GROUPS = [HREFLANG_GROUP, {"en": "custom-products-eu-withdrawal-notice", "fr": "produit-personnalise-droit-retractation"}]
+_cards_eu = """<a class="sv-feature" href="/blogs/shopify-guides/custom-products-eu-withdrawal-notice" lang="en"><h2>Custom products and the EU right of withdrawal</h2><p>What counts as personalised, and what to tell customers before they order.</p><span>Read guide \u2192</span></a> <a class="sv-feature" href="/blogs/shopify-guides/produit-personnalise-droit-retractation" lang="fr"><h2>Produit personnalis\u00e9 et droit de r\u00e9tractation</h2><p>Les cas concern\u00e9s, et ce qu'il faut dire au client avant la commande.</p><span>Lire le guide \u2192</span></a> """
+GUIDES_INDEX = GUIDES_INDEX.replace(_a, _cards_eu + _a, 1)

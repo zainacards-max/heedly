@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from content import (HOME, HOME_META, GENERATOR, GEN_META, CONTACT, CONTACT_META,
-                     GUIDES_INDEX, GUIDES_META, GUIDES, HREFLANG_GROUP, P65_META, P65_TOOL,
+                     GUIDES_INDEX, GUIDES_META, GUIDES, HREFLANG_GROUPS, P65_META, P65_TOOL,
                      GUIDE_DATES, PARTNERS, PARTNERS_META, HOME_FAQ)
 
 SITE_URL = "https://zainacards-max.github.io/heedly/"
@@ -188,10 +188,13 @@ def main():
     write("contact/", page_html("contact/", "en", CONTACT_META["title"], CONTACT_META["description"], CONTACT))
     write("guides/", page_html("guides/", "en", GUIDES_META["title"], GUIDES_META["description"], GUIDES_INDEX))
 
-    group = {code: "guides/%s/" % slug for code, slug in HREFLANG_GROUP.items()}
+    groups = {}
+    for g in HREFLANG_GROUPS:
+        paths = {code: "guides/%s/" % s for code, s in g.items()}
+        groups.update({s: paths for s in g.values()})
     for slug, (lang, title, desc, h1, back, body) in GUIDES.items():
         page = "guides/%s/" % slug
-        alternates = group if slug in HREFLANG_GROUP.values() else None
+        alternates = groups.get(slug)
         article = {"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc,
                    "inLanguage": lang, "datePublished": guide_date(slug), "dateModified": guide_date(slug),
                    "mainEntityOfPage": SITE_URL + page, "author": ORG, "publisher": ORG}
