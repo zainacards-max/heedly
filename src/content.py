@@ -365,3 +365,53 @@ _m = _re.search(r", and the cart block if you also want it in the cart", _g[5])
 assert _m
 _g[5] = _g[5].replace(_m.group(0), "", 1)
 GUIDES["prop-65-warning-online-store"] = tuple(_g)
+
+# --- 2026-12-24: checkbox bypass guide, and the tutorial video on the home page.
+GUIDES["buy-it-now-skips-checkbox-shopify"] = (
+    "en",
+    "Buy it now skips your Shopify terms checkbox: why, and how to fix it – Heedly",
+    "Cart-page checkboxes miss Buy it now, express buttons and direct cart links on Shopify. See which paths skip them, how to test your store and three ways to fix it.",
+    "Why customers can skip your Shopify checkbox with Buy it now, and how to fix it",
+    "← All guides",
+    """<p>You added an "I agree" checkbox to the cart, and orders still arrive from customers who never ticked it. Usually the checkbox works. The customer just took a path that never shows it.</p>
+<h2>Which paths skip a cart checkbox</h2>
+<table>
+<thead><tr><th scope="col">How the customer buys</th><th scope="col">Sees a cart-page checkbox?</th></tr></thead>
+<tbody>
+<tr><td>Add to cart, then the cart page</td><td>Yes</td></tr>
+<tr><td>Cart drawer, then Checkout</td><td>Only if the drawer has its own checkbox</td></tr>
+<tr><td>Buy it now</td><td>No, it goes straight to checkout</td></tr>
+<tr><td>Express button on the product page (Shop Pay, PayPal, Apple Pay, Google Pay)</td><td>No</td></tr>
+<tr><td>Direct cart link from an email or an ad</td><td>No, it opens checkout by default</td></tr>
+</tbody>
+</table>
+<p>Shopify's own help page says these buttons do not support cart attributes, the fields a cart checkbox normally uses.</p>
+<h2>Test your store in five minutes</h2>
+<ol>
+<li>Open a product that needs the confirmation, in a private window.</li>
+<li>Press <em>Buy it now</em> without ticking anything. If you reach the payment step with no message, the checkbox can be skipped.</li>
+<li>Repeat from the cart drawer.</li>
+<li>Add the product, tick the box, untick it, then go to checkout. The order should be stopped.</li>
+<li>On your phone, repeat with each express button you offer.</li>
+</ol>
+<h2>Three ways to fix it</h2>
+<h3>1. Hide the fast buttons on those products</h3>
+<p>Free, and quick in most themes. In the theme editor, open the product template, select <em>Buy buttons</em> and turn off the dynamic (accelerated) checkout buttons. Use a separate product template so your other products keep them. This does not close direct cart links, and you lose the faster checkout on those products.</p>
+<h3>2. Put the checkbox on the product page</h3>
+<p>The customer sees the condition before choosing any button. If it only disables <em>Add to cart</em> in the browser, though, other paths stay open, so test all of them.</p>
+<h3>3. Check the confirmation at checkout</h3>
+<p>Shopify has server-side cart and checkout validation. A rule stops the order when a condition is not met, whichever button was used. Shopify's documentation says it includes express checkouts, and stores on any plan can use it through an App Store app. This is the only one of the three that does not depend on the path the customer took. One limit: if the check itself fails to run, Shopify lets the order through unless the app chose otherwise.</p>
+<h2>How Heedly does it</h2>
+<p>On the Pro plan, Heedly combines 2 and 3. The notice and its checkbox appear on the products you choose, in the cart and in supported cart drawers. Checkout validation then blocks an order that arrives without the confirmation, including with Buy it now. <a href="https://youtu.be/xGJmBxxGzAI">Watch the 90-second tutorial</a>.</p>
+<p>We test Buy it now ourselves. Express wallets depend on your payment settings and the customer's device, so try the ones you offer before you rely on them.</p>
+<p>A ticked box shows that the customer accepted the notice. It does not prove they read it, and it does not replace legal advice on your terms.</p>
+<p><a class="sv-btn" href="APP_URL">Require a confirmation with Heedly</a></p>
+<p><small>Checked December 24, 2026. Sources: Shopify Help Center, <a href="https://help.shopify.com/en/manual/online-store/dynamic-checkout/compatibility">Accelerated checkout buttons compatibility</a> and <a href="https://help.shopify.com/en/manual/checkout-settings/cart-permalink">Cart permalinks</a>; Shopify developer documentation, <a href="https://shopify.dev/docs/api/functions/2026-01/cart-and-checkout-validation">Cart and Checkout Validation Function API</a> and <a href="https://shopify.dev/changelog/cart-and-checkout-validation-function-api">availability on any plan</a>.</small></p>""",
+)
+GUIDE_DATES["buy-it-now-skips-checkbox-shopify"] = "2026-12-24"
+_card = """<a class="sv-feature" href="/blogs/shopify-guides/buy-it-now-skips-checkbox-shopify" lang="en"><h2>Buy it now skips your checkbox</h2><p>Which purchase paths miss a cart checkbox on Shopify, how to test yours, and three ways to fix it.</p><span>Read guide →</span></a> """
+GUIDES_INDEX = GUIDES_INDEX.replace(_a, _card + _a, 1)
+
+# The tutorial shows the real app, so link it from the hero.
+HOME = _fix(HOME, "Free plan available. Pro adds mandatory confirmation.</p>",
+            'Free plan available. Pro adds mandatory confirmation. <a href="https://youtu.be/xGJmBxxGzAI">Watch the 90-second tutorial</a></p>')

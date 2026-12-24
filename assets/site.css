@@ -18,3 +18,5 @@ body{--font-body--family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antia
 .sv-compare thead th{background:var(--sv-mint)}
 .sv-compare .sv-no{color:var(--sv-muted);font-weight:400}
 .sv-compare p{margin-top:14px;color:var(--sv-muted);font-size:15px}
+
+.sv-hero-caption a{color:var(--sv-green);text-decoration:underline;text-underline-offset:3px}
