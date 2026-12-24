@@ -115,6 +115,12 @@ def page_html(page, lang, title, description, main, scripts=(), alternates=None,
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{canonical}">
+<meta property="og:site_name" content="Heedly">
+<meta property="og:image" content="{SITE_URL}assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A product notice with a required confirmation checkbox, shown by Heedly on a Shopify product page">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{r('assets/favicon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="{r('assets/site.css')}">{js}{"".join(json_ld(d) for d in ld)}
 </head>
@@ -210,8 +216,8 @@ def main():
     # Plain-text summary for AI assistants and other text readers (llmstxt.org convention).
     lines = ["# Heedly: Product Warnings", "",
              "> Shopify app that shows targeted product notices on product pages. "
-             "The Pro plan can require customers to confirm a notice before checkout, repeats it on the cart page and in the cart drawer, and saves the confirmation with "
-             "the order. Shopify checkout validation enforces it, including with Buy it now. Free plan: unlimited "
+             "The Pro plan can require customers to confirm a notice before checkout, and repeats it on the cart page and in the cart drawer. "
+             "Shopify checkout validation enforces it, including with Buy it now. Free plan: "
              "informational notices. Pro: $4.99/month. Heedly does not guarantee legal compliance.", "",
              "## Main pages", "- [Home](%s)" % SITE_URL, "- [Shopify App Store listing](%s)" % APP_URL,
              "- [Free product warning generator](%sproduct-warning-generator/)" % SITE_URL,
